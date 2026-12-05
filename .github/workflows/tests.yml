@@ -7,7 +7,8 @@ on:
   workflow_dispatch:
   # Weekly, so a Claude Code release that stops accepting the plugin shows up
   # as a red run on main even when nobody pushes. The validate step below is
-  # what checks against the latest release.
+  # what checks against the latest release. GitHub turns this schedule off after
+  # 60 days without repository activity: re-enable it from the Actions tab.
   schedule:
     - cron: '17 6 * * 1'
 
