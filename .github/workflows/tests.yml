@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Weekly, so a Claude Code release that stops accepting the plugin shows up
+  # as a red run on main even when nobody pushes. The validate step below is
+  # what checks against the latest release.
+  schedule:
+    - cron: '17 6 * * 1'
 
 permissions:
   contents: read
@@ -74,6 +79,17 @@ jobs:
             exit 1
           fi
           [ "$rc" -eq 1 ]
+
+      # The latest Claude Code, not a pinned one: the point is to hear when a new
+      # release no longer accepts the manifests, skill or hook. No account and no
+      # secret needed. One leg is enough, the files are the same on all three.
+      - name: Claude Code plugin validate
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude --version
+          claude plugin validate .
 
       - name: Hook
         shell: bash
