@@ -5,12 +5,17 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-27
+
 ### Fixed
 
-- After a compact, `SessionStart` can recover a handoff written before or after
-  a `cd` (#15). It reads the newest handoff from the project directory, the
-  payload's `cwd`, or the hook's working directory, in that order on ties. The
-  pre-compaction reminder uses the same selection.
+- `SessionStart` can recover a handoff written before or after a `cd` (#15). At
+  every start, not only after a compact, it reads the newest handoff from the
+  project directory, the payload's `cwd`, or the hook's working directory, in
+  that order on ties. The pre-compaction reminder names that same file, so after
+  a `cd` it can name the subdirectory's handoff instead of the project's. If you
+  installed by hand, copy both hooks again: the new reminder stays silent next
+  to a 0.3.2 `session-start-handoff.sh`.
 - The 0.3.2 entry said a `PreCompact` hook can only block a compaction. Its
   stdout can also give instructions for the compaction summary. It still gives
   the session no turn to write its handoff, so the reminder stays on
@@ -336,7 +341,8 @@ and stays silent. In each directory that has a handoff, run
   `tests/hook.sh`. Installed by hand, by copying two files and adding a
   `SessionStart` entry to `settings.json`.
 
-[Unreleased]: https://github.com/adrrr/persistent-handoff/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/adrrr/persistent-handoff/compare/v0.3.3...HEAD
+[0.3.3]: https://github.com/adrrr/persistent-handoff/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/adrrr/persistent-handoff/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/adrrr/persistent-handoff/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/adrrr/persistent-handoff/compare/v0.2.4...v0.3.0
